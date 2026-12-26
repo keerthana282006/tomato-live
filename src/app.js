@@ -20,6 +20,14 @@ import {
 } from "./middleware/error.middleware.js";
 
 const app = express();
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Welcome to Tomato Live API",
+    documentation: "/docs",
+    health: "/api/health"
+  });
+});
 
 app.use(helmet());
 app.use(cors());
