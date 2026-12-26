@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tomato-live-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tomato_live
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - tomato_pg_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+
+  redis:
+    image: redis:7-alpine
+    container_name: tomato-live-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - tomato_redis_data:/data
+
+volumes:
+  tomato_pg_data:
+  tomato_redis_data:
